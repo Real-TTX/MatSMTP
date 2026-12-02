@@ -425,7 +425,7 @@ with the installed Edge) sets up a fresh stack through its forms, sends real mai
 - DKIM signatures with MimeKit's **DkimSigner**, the DNS lookup with **DnsClient**
 - Secrets (account passwords, webhook secrets, DKIM private keys, the NAS password) encrypted via **DataProtection**; relay user and user passwords hashed (PBKDF2-SHA512)
 - The look is **MatUi** from MatDesign (copied into `wwwroot/ui`, never loaded from elsewhere) – plain CSS and JavaScript, no build step,
-  a strict content security policy
+  a strict content security policy; the look is `airy` (`data-look` on `<html>` in every layout, MatDesign rule COLOR-12)
 
 The interface is German (menu names in this README are given as they appear there); code, comments and the notes for development are English.
 

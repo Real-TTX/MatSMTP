@@ -57,7 +57,7 @@ A migration: `dotnet ef migrations add <Name> -p src/MatSmtp -s src/MatSmtp -o D
   no decision = default account. Keep the engine pure and tested; pages and the receiver only map entities to `RuleSpec` (`RelayService.ToSpec`).
 - **Never lose a message**: content first (spool file), then the row; a message being sent is `Sending` (conditional update), `RecoverAsync` puts it back after a crash.
   5xx = permanent, everything else is retried. Webhook deliveries are rows too (survive restarts).
-- **UI**: lists = toolbar (search, filter, sort) above, table, pager directly below, actions below on the left (delete spaced apart with `mat-btn-row__spacer`);
+- **UI**: the look is `airy` (`data-look` on `<html>` in every layout, MatDesign rule COLOR-12); lists = toolbar (search, filter, sort) above, table, pager directly below, actions below on the left (delete spaced apart with `mat-btn-row__spacer`);
   create / edit on a separate page; buttons in one row positive to negative (`ms-buttons`). Dependent fields with `show-if` / `data-show-if` (hidden fields are disabled
   and not posted). No inline scripts or styles (CSP); a value that is data is a `data-*` attribute that `app.js` turns into a custom property (`data-bar`). Icons from the
   sprite (`Ui.Icon`); `IconTests` checks every name. A toolkit switch hides its checkbox: browser tests click the `label.mat-switch`.
