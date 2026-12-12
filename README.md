@@ -414,7 +414,7 @@ The development stack (`docker-compose.dev.yml`):
 The tests need no container: the whole app runs in memory (SQLite in a temporary folder, the receiver on free ports), a real SMTP client sends to it,
 a fake upstream server takes what the spooler sends, a small web server receives the webhooks. The SMB backup tests need a Samba server
 (`MATSMTP_TEST_SMB=host;share=backups;user=backup;password=backup-secret`; the CI starts one). The browser check (`tests/e2e/flow.js`, Playwright
-with the installed Edge) sets up a fresh stack through its forms, sends real mails and takes the screenshots of this page.
+with Playwright's headless shell) sets up a fresh stack through its forms, sends real mails and takes the screenshots of this page.
 
 ## How it is built
 

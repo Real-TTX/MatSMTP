@@ -14,7 +14,7 @@ dotnet build MatSmtp.slnx         # build locally BEFORE a redeploy: a compile e
 dotnet test MatSmtp.slnx          # everything in memory: SQLite in a temp folder, the SMTP receiver on free ports, a fake upstream (FakeUpstream), a webhook receiver
 ./scripts/check-matui.ps1         # is there news in MatDesign for the toolkit copy in wwwroot/ui?
 ./scripts/sync-matui.ps1 -Archive <matui.zip> -Commit <sha>   # take a new toolkit version
-NODE_PATH=<folder with playwright-core>/node_modules node tools/icons.js   # PNG icons from logo.svg / img/icon-maskable.svg (installed Edge)
+NODE_PATH=<folder with playwright-core>/node_modules node tools/icons.js   # PNG icons from logo.svg / img/icon-maskable.svg (Playwright's headless shell)
 ```
 
 Test and look at changes by **rebuilding the container and redeploying the stack**, not with a watcher. Wait for `http://localhost:2525/health`. A real mail:
