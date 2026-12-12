@@ -43,7 +43,7 @@ A migration: `dotnet ef migrations add <Name> -p src/MatSmtp -s src/MatSmtp -o D
 - `Api/ManagementApi.cs`: the engine API `/api/v1` for Mattiverse (key `MATSMTP_API_KEY`, see README; `SendPort` = the port and TLS mode an app in the Docker network uses).
   `Platform/`: `SmtpPlatform` (the MatApiDefinition and its values; contract 2: provides `mail.smtp`, consumes `identity.oidc` optionally), `SmtpBindings` (the
   `IMatBindingHandler` of `mail.smtp`: a binding is a relay user of the API made by `RelayUserService.UpsertBindingAsync`, the values are host/port/TLS/user/password/from)
-  and `SmtpIdentityUsers` (sign-in through MatIdentity). `MatPlatform/` is a **copy** from MatDesign (`node tools/matplatform-copy.js` there, 2.1.0): never edit it here.
+  and `SmtpIdentityUsers` (sign-in through MatIdentity). `MatPlatform/` is a **copy** from MatDesign (`node tools/matplatform-copy.js` there, 2.6.0): never edit it here.
   The shared Connections area speaks German like the pages: `UiLanguage = _ => "de"` in the AddMatPlatform options (MatPlatform 2.2.0); the culture stays invariant.
 - `UiKit/` (table with optional selection, toolbar, pager, shell/menu, labels), `Controls/` (tag helpers `ms-*`), `wwwroot/` (app.css, app.js, `ui/` = MatUi copy).
 

@@ -43,7 +43,7 @@ public sealed class PlatformTests(AppFixture app) : IClassFixture<AppFixture>
         Assert.True(consumed.Optional);
 
         // All engines on one copy of the package.
-        Assert.Equal("2.2.0", MatPlatformInfo.Version);
+        Assert.Equal("2.6.0", MatPlatformInfo.Version);
     }
 
     [Fact]

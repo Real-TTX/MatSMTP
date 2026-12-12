@@ -186,7 +186,7 @@ public sealed class IdentityTests(IdentityFixture app) : IClassFixture<IdentityF
     }
 
     private static MatIdentityPerson Person(string subject, string email, string? role)
-        => new(subject, email, subject, null, role, subject + ".id.token", new ClaimsPrincipal());
+        => new(subject, email, subject, null, role, subject + ".id.token", new ClaimsPrincipal()) { EmailVerified = true };
 
     private Task<User> FindAsync(long id) => app.WithScopeAsync(sp => sp.GetRequiredService<MsDbContext>().User.AsNoTracking().SingleAsync(u => u.Id == id));
 

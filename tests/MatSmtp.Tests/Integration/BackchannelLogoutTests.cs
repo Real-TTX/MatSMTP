@@ -127,7 +127,7 @@ public sealed class BackchannelLogoutTests(IdentityFixture app) : IClassFixture<
     }
 
     private static MatIdentityPerson Person(string subject, string email, string sessionId)
-        => new(subject, email, subject, null, "user", subject + ".id.token", new ClaimsPrincipal()) { SessionId = sessionId };
+        => new(subject, email, subject, null, "user", subject + ".id.token", new ClaimsPrincipal()) { SessionId = sessionId, EmailVerified = true };
 
     private Task<User> FindBySubjectAsync(string subject)
         => app.WithScopeAsync(sp => sp.GetRequiredService<MsDbContext>().User.AsNoTracking().SingleAsync(u => u.ExternalSubject == subject));
